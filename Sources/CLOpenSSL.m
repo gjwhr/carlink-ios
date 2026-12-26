@@ -394,7 +394,7 @@ static NSError *CLError(NSInteger code, NSString *msg) {
     X509_set_version(x, 2);
     BIGNUM *serial = BN_new();
     BN_rand(serial, 62, BN_RAND_TOP_ONE, BN_RAND_BOTTOM_ANY);
-    BN_to_ASN_INTEGER(serial, X509_get_serialNumber(x));
+    BN_to_ASN1_INTEGER(serial, X509_get_serialNumber(x));
     BN_free(serial);
     X509_gmtime_adj(X509_getm_notBefore(x), -86400L);
     X509_gmtime_adj(X509_getm_notAfter(x), 3650L * 86400L);
