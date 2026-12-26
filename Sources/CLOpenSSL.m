@@ -360,6 +360,14 @@ static NSError *CLError(NSInteger code, NSString *msg) {
     return pkey;
 }
 
++ (BOOL)ensureKeyAtDir:(NSString *)dir {
+    [self ensureKeyAndCertAtDir:dir error:NULL];
+    EVP_PKEY *pk = [self loadKeyAtDir:dir];
+    if (!pk) return NO;
+    EVP_PKEY_free(pk);
+    return YES;
+}
+
 + (void)ensureKeyAndCertAtDir:(NSString *)dir error:(NSError **)error {
     NSFileManager *fm = [NSFileManager defaultManager];
     [fm createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];

@@ -411,7 +411,7 @@ final class AdbClient {
         let s = try openService("sync:")
         defer { s.close() }
 
-        var pathData = Data((remotePath + ",0644").utf8)
+        let pathData = Data((remotePath + ",0644").utf8)
         var head = Data("SEND".utf8)
         head.appendLE32(UInt32(pathData.count))
         head.append(pathData)

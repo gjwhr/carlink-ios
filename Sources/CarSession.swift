@@ -121,7 +121,9 @@ final class CarSession: ObservableObject {
     }
 
     private func ensureKeys() throws {
-        try CLAdbKey.ensureKeyAndCert(dir: keyDir)
+        if !CLAdbKey.ensureKey(atDir: keyDir) {
+            throw InstallerError.failure("本机 ADB 密钥生成失败")
+        }
     }
 
     private func closeLocked() {
@@ -362,8 +364,9 @@ final class CarSession: ObservableObject {
         guard !command.isEmpty else { return }
         setMain { self.shellRunning = true; self.shellOutput = "$ \(command)\n" }
         workQueue.async { [weak self] in
-            guard let self = self, let shell = self.shell else {
-                self?.setMain { self.shellRunning = false; self.shellOutput = "未连接车机" }
+            guard let self = self else { return }
+            guard let shell = self.shell else {
+                self.setMain { self.shellRunning = false; self.shellOutput = "未连接车机" }
                 return
             }
             do {
@@ -385,9 +388,10 @@ final class CarSession: ObservableObject {
     func loadApps(includeSystem: Bool) {
         setMain { self.appsLoading = true }
         workQueue.async { [weak self] in
-            guard let self = self, let shell = self.shell else {
-                self?.setMain { self.appsLoading = false }
-                self?.log("未连接车机")
+            guard let self = self else { return }
+            guard let shell = self.shell else {
+                self.setMain { self.appsLoading = false }
+                self.log("未连接车机")
                 return
             }
             do {
@@ -445,9 +449,10 @@ final class CarSession: ObservableObject {
         let dir = path.trimmingCharacters(in: .whitespacesAndNewlines)
         setMain { self.filesLoading = true }
         workQueue.async { [weak self] in
-            guard let self = self, let shell = self.shell else {
-                self?.setMain { self.filesLoading = false }
-                self?.log("未连接车机")
+            guard let self = self else { return }
+            guard let shell = self.shell else {
+                self.setMain { self.filesLoading = false }
+                self.log("未连接车机")
                 return
             }
             do {

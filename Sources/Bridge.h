@@ -36,8 +36,8 @@ extern NSString * const CLTlsErrorDomain;
 @end
 
 @interface CLAdbKey : NSObject
-+ (void)ensureKeyAndCertAtDir:(NSString *)dir error:(NSError **)error
-    NS_SWIFT_NAME(ensureKeyAndCert(dir:));
++ (BOOL)ensureKeyAtDir:(NSString *)dir NS_SWIFT_NAME(ensureKey(atDir:));
++ (void)ensureKeyAndCertAtDir:(NSString *)dir error:(NSError **)error;
 + (nullable NSData *)readPrivateKeyPEMAtDir:(NSString *)dir
     NS_SWIFT_NAME(readPrivateKeyPEM(atDir:));
 + (nullable NSData *)readCertPEMAtDir:(NSString *)dir

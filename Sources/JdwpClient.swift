@@ -159,7 +159,7 @@ final class JdwpClient {
     }
 
     private func command(cs: UInt8, cmd: UInt8, payload: Data = Data(), timeoutMs: Int) throws -> Data? {
-        var id = nextId
+        let id = nextId
         nextId += 1
         if nextId <= 0 { nextId = 1 }
         var pkt = Data()
