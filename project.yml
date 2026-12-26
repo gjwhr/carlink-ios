@@ -1,0 +1,55 @@
+name: CarLink
+options:
+  bundleIdPrefix: com.doubao
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+packages:
+  OpenSSL:
+    url: https://github.com/krzyzanowskim/OpenSSL-Package
+    exactVersion: 3.6.5000
+
+targets:
+  CarLink:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: OpenSSL
+        product: OpenSSL
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: 车机工具箱
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIRequiresFullScreen: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        NSLocalNetworkUsageDescription: 用于连接车机无线 ADB，安装 APK、执行 Shell 与文件管理。
+        NSBonjourServices:
+          - _adb-tls-connect._tcp
+          - _adb-tls-pairing._tcp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.doubao.carlink
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+        SWIFT_VERSION: "5.0"
+        ENABLE_BITCODE: NO
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/Bridge.h
+        HEADER_SEARCH_PATHS:
+          - "$(SRCROOT)/Sources/spake2/include"
+          - "$(SRCROOT)/Sources/spake2"
+          - "$(SRCROOT)/Sources"
+        OTHER_LDFLAGS:
+          - "-lz"
